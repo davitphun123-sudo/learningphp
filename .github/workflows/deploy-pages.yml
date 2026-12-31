@@ -26,10 +26,12 @@ jobs:
         with:
           php-version: "8.3"
 
-      - name: Render lessonloop.php to index.html
+      - name: Render PHP files to HTML
         run: |
           mkdir -p _site
           php lessonloop.php > _site/index.html
+          php Loop.php > _site/Loop.html
+          php LOOP2.php > _site/LOOP2.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
